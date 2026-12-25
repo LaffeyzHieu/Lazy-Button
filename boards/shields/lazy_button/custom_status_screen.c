@@ -13,6 +13,10 @@ lv_obj_t *zmk_display_status_screen(void) {
     lv_obj_set_style_radius(screen, 0, LV_PART_MAIN);
 
     zmk_widget_output_status_init(&output_widget, screen);
+
+    /* Use the ZMK small font explicitly so its LVGL symbol glyphs are used. */
+    lv_obj_set_style_text_font(zmk_widget_output_status_obj(&output_widget),
+                               &lv_font_montserrat_12, LV_PART_MAIN);
     lv_obj_align(zmk_widget_output_status_obj(&output_widget),
                  LV_ALIGN_CENTER, 0, 0);
 
