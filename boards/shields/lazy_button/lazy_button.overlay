@@ -36,13 +36,6 @@
 		       RC(0,7) RC(0,8) RC(0,9) RC(0,10) RC(0,11) RC(0,12)>;
 	};
 
-	fn_layer {
-		bindings = <
-			   &studio_unlock &trans &trans &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2
-			   &bt BT_CLR &out OUT_TOG &trans &trans &trans &trans
-			>;
-		};
-
 	physical_layout0: physical_layout_0 {
 		compatible = "zmk,physical-layout";
 		display-name = "Default Layout";
@@ -63,6 +56,7 @@
 			, <&key_physical_attrs 100 100 200   0 0 0 0>  // 12 Fn
 			;
 	};
+};
 
 &pro_micro_i2c {
 	status = "okay";
