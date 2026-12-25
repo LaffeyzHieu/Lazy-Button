@@ -7,8 +7,15 @@
 
 		default_layer {
 			bindings = <
-				&kp A &kp B &kp C &kp D &kp E &kp F &kp G
-				&kp H &kp I &kp J &kp K &kp L &kp M
+				&kp UP    &kp DOWN  &kp LEFT   &kp RIGHT  &kp LGUI  &kp LCTRL  &kp PG_DN
+				&kp PG_UP &kp SPACE &kp F      &kp ESC    &bootloader &mo 1
+			>;
+		};
+
+		fn_layer {
+			bindings = <
+				&trans &trans &trans &trans &trans &trans &trans
+				&trans &trans &trans &trans &trans &trans
 			>;
 		};
 	};
