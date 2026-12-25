@@ -1,3 +1,4 @@
+#include <physical_layouts.dtsi>
 #include <dt-bindings/zmk/matrix_transform.h>
 
 / {
@@ -35,12 +36,33 @@
 		       RC(0,7) RC(0,8) RC(0,9) RC(0,10) RC(0,11) RC(0,12)>;
 	};
 
+	fn_layer {
+		bindings = <
+			   &studio_unlock &trans &trans &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2
+			   &bt BT_CLR &out OUT_TOG &trans &trans &trans &trans
+			>;
+		};
+
 	physical_layout0: physical_layout_0 {
 		compatible = "zmk,physical-layout";
 		display-name = "Default Layout";
 		transform = <&default_transform>;
+		keys
+			= <&key_physical_attrs 100 100 100 400 0 0 0>  // 0 Up
+			, <&key_physical_attrs 100 100 100 500 0 0 0>  // 1 Down
+			, <&key_physical_attrs 100 100   0 500 0 0 0>  // 2 Left
+			, <&key_physical_attrs 100 100 200 500 0 0 0>  // 3 Right
+			, <&key_physical_attrs 100 100   0 200 0 0 0>  // 4 W
+			, <&key_physical_attrs 100 100 100 200 0 0 0>  // 5 C
+			, <&key_physical_attrs 100 100 200 200 0 0 0>  // 6 PgDn
+			, <&key_physical_attrs 100 100 200 100 0 0 0>  // 7 PgUp
+			, <&key_physical_attrs 100 100 100 100 0 0 0>  // 8 PB
+			, <&key_physical_attrs 100 100   0 100 0 0 0>  // 9 F
+			, <&key_physical_attrs 100 100   0   0 0 0 0>  // 10 Esc
+			, <&key_physical_attrs 100 100 100   0 0 0 0>  // 11 R
+			, <&key_physical_attrs 100 100 200   0 0 0 0>  // 12 Fn
+			;
 	};
-};
 
 &pro_micro_i2c {
 	status = "okay";
