@@ -2,21 +2,34 @@
 #include <dt-bindings/zmk/keys.h>
 
 / {
-	keymap {
-		compatible = "zmk,keymap";
+    combos {
+        compatible = "zmk,combos";
 
-		default_layer {
-			bindings = <
-				&kp UP    &kp DOWN  &kp LEFT   &kp RIGHT  &kp LGUI  &kp LCTRL  &kp PG_DN
-				&kp PG_UP &kp SPACE &kp F      &kp ESC    &bootloader &mo 1
-			>;
-		};
+        fn_esc_layer_toggle {
+            bindings = <&tog 1>;
+            key-positions = <10 12>;
+            timeout-ms = <50>;
+            layers = <0>;
+        };
+    };
 
-		fn_layer {
-			bindings = <
-				&trans &trans &trans &trans &trans &trans &trans
-				&trans &trans &trans &trans &trans &trans
-			>;
-		};
-	};
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "BASE";
+            bindings = <
+                &kp UP    &kp DOWN  &kp LEFT   &kp RIGHT  &kp LGUI  &kp LCTRL  &kp PG_DN
+                &kp PG_UP &kp SPACE &kp F      &kp ESC    &bootloader &mo 1
+            >;
+        };
+
+        fn_layer {
+            display-name = "FN";
+            bindings = <
+                &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans
+            >;
+        };
+    };
 };
